@@ -164,6 +164,13 @@ io.on('connection', (socket) => {
     io.to(data.targetId).emit('ice_candidate', data);
   });
 
+  // WebRTC Signaling: Audio → Video upgrade request
+  socket.on('upgrade_to_video', (data) => {
+    // data: { callerId, targetId }
+    console.log(`[Signaling] Video upgrade requested by ${data.callerId} to ${data.targetId}`);
+    io.to(data.targetId).emit('upgrade_to_video', data);
+  });
+
   socket.on('disconnect', () => {
     console.log(`[Signaling] Socket disconnected: ${socket.id}`);
   });
